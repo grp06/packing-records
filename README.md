@@ -43,6 +43,10 @@ python run.py replay all
 
 Resume loads a layout and starts a fresh policy. Replay uses saved parents and decisions to reproduce the final numerical step for 21 sizes. All 21 matched the saved coordinates on Python 3.12.13 with the pinned packages. Size 50 uses a saved one-stage prefix. Sizes 26, 33 and 34 have final coordinates only. A replay can differ across solver builds and hardware. The exact checks are independent of those differences. This release contains the search code and selected evidence, without the private scheduler, experiment database or complete training history.
 
+## Where the layouts came from
+
+The longer search combined fresh starts, results of earlier runs and refinements of published designs. For example, I reconstructed starts from the diagrams credited to Yanis Gomes for 25, 27, 30, 37 and 44 pieces and Joost de Winter for 45. I estimated placements, regrouped cells and optimized the geometry. That work builds on theirs. The printed numbers are the comparisons, since I don’t know the precise coordinates behind each original image. The public search from an empty circle and the saved replays answer different questions.
+
 ## How to read a layout
 
 Each row in `layouts/N.json` is `[X, Y, h, k, t]`. The elbow square is centered at (X/d, Y/d). Add two unit squares with center offsets (h, 0) and (0, k). Rotate all three squares about the elbow by 2 atan(t). The rational cosine and sine are (1−t²)/(1+t²) and 2t/(1+t²), so the verifier never rounds an angle. The container is a circle centered at the origin. The fields `m` and `rotation` are zero for these files.
