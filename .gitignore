@@ -4,3 +4,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 my-run/
+
+dist/
+.vercel/

@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node site/build.mjs",
+  "outputDirectory": "dist",
+  "installCommand": ""
+}

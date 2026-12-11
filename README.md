@@ -4,7 +4,7 @@ I found 24 arrangements that fit in smaller circles than the radii printed on [E
 
 **46 pieces fit at radius 7.111065273171.** The table lists 7.15891+ for Joost de Winter. That saves about 0.668% in radius, or 1.33% in area. These are candidate improvements. The checks establish that the layouts fit. Priority, acceptance by the curator and the smallest possible radius are separate questions.
 
-[Two-page report](report.pdf) · [All 24 comparisons](results.csv) · [Exact layouts](layouts/) · [Circle retry experiment](experiment/)
+[Interactive essay](https://packing-ls.vercel.app/) · [Two-page report](report.pdf) · [All 24 comparisons](results.csv) · [Exact layouts](layouts/) · [Circle retry experiment](experiment/)
 
 ![The 46-piece layout, with the listed and new radii](example.png)
 
@@ -69,5 +69,17 @@ python3 -BS run.py verify --table lincir.html
 ```
 
 The optional comparison checks names and values against the downloaded page and reports a changed source hash. A later edit to the page may change the result. The offline proof of fit remains checkable.
+
+## Run the interactive essay
+
+Use Node.js 22 or later. The build reads the saved layouts, exact motion and timed batches directly. It needs no package install or live service.
+
+```sh
+node site/build.mjs
+node site/check.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [localhost:8000](http://localhost:8000). The site uses Newsreader, DM Sans and IBM Plex Mono, bundled with their [open font licenses](site/fonts/).
 
 George Pickett · December 11, 2026

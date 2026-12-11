@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Packing Ls · How small can the circle get?</title>
+    <meta
+      name="description"
+      content="Try packing L-shaped tiles into a circle. Explore 24 tighter layouts, watch a verified motion, and check the geometry in your browser. An interactive essay by George Pickett."
+    />
+    <meta name="theme-color" content="#faf9f4" />
+    <meta property="og:title" content="How small can the circle get?" />
+    <meta
+      property="og:description"
+      content="A packing puzzle, 24 improved layouts, and the code to check them. By George Pickett."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://packing-ls.vercel.app/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <link
+      rel="preload"
+      href="fonts/newsreader-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/newsreader-latin-standard-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="restart" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .3 7M4 3v6h6" /></symbol>
+      <symbol id="turn" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 1 0-.3 7M20 3v6h-6" /></symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3.5v17l14-8.5Z" />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path d="M5 2h9l5 5v15H5ZM13 2v6h6M9 12h6m-6 4h5" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18" /></symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 1.3A10.9 10.9 0 0 0 8.55 22.54c.54.1.74-.24.74-.53v-2.09c-3.02.65-3.65-1.29-3.65-1.29-.5-1.26-1.2-1.59-1.2-1.59-.98-.68.08-.66.08-.66 1.1.08 1.67 1.12 1.67 1.12.96 1.66 2.53 1.18 3.15.91.1-.7.38-1.18.69-1.45-2.4-.27-4.94-1.2-4.94-5.38 0-1.19.42-2.17 1.12-2.93-.11-.27-.49-1.38.11-2.88 0 0 .91-.3 3 1.12A10.3 10.3 0 0 1 12 6.51c.92 0 1.84.12 2.7.36 2.08-1.42 2.99-1.12 2.99-1.12.6 1.5.22 2.61.11 2.88.7.76 1.12 1.74 1.12 2.93 0 4.19-2.54 5.1-4.96 5.37.39.34.74 1 .74 2.01v3.07c0 .29.2.64.75.53A10.9 10.9 0 0 0 12 1.3Z"
+        />
+      </symbol>
+    </svg>
+    <header id="top">
+      <div class="wrap navrow">
+        <a class="brand" href="#top"
+          ><img src="icon.svg" width="36" height="36" alt="" />Packing Ls</a
+        >
+        <nav id="nav">
+          <a href="#puzzle">The puzzle</a><a href="#method">How it works</a
+          ><a href="#results">Results</a><a href="#proof">Verification</a>
+        </nav>
+        <div class="navlinks">
+          <a
+            class="github"
+            href="https://github.com/grp06/packing-records"
+            aria-label="Source on GitHub"
+            ><svg class="icon"><use href="#git" /></svg></a
+          ><a class="pdf" href="report.pdf" target="_blank" rel="noopener"
+            ><svg class="icon"><use href="#doc" /></svg>Read PDF<svg class="icon">
+              <use href="#external" /></svg></a
+          ><button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+            <svg class="icon"><use href="#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="eyebrow by"><span>George Pickett</span><i></i>December 2026</div>
+          <h1>How small can<br />the <em>circle</em> get?</h1>
+          <p>
+            Fit 46 identical L-shaped tiles inside a circle. Turn them any way you like, but don’t let
+            them overlap.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#puzzle"
+              >Try the puzzle <svg class="icon down"><use href="#arrow" /></svg></a
+            ><a class="textlink" href="#results"
+              >See all 24 results <svg class="icon"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="cover">
+          <svg
+            id="heroArt"
+            viewBox="-300 -275 600 550"
+            role="img"
+            aria-label="46 Ls packed tightly in a circle with a radius of 7.11107"
+          ></svg>
+          <div class="transport" id="unpack">
+            <button class="play" aria-label="Play unpacking" title="Play unpacking"></button
+            ><span>Packed</span
+            ><input
+              aria-label="Pull apart the 46 pieces"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+            /><span>Apart</span>
+          </div>
+        </figure>
+      </div>
+      <noscript
+        ><p class="wrap">
+          Enable JavaScript to play the puzzle and verify layouts, or
+          <a href="report.pdf">read the illustrated report</a>.
+        </p></noscript
+      >
+      <section class="summary wrap" aria-label="Findings">
+        <div>
+          <strong>24</strong>
+          <p>layouts with a<br />smaller radius</p>
+        </div>
+        <div>
+          <strong>0.668<span>%</span></strong>
+          <p>smaller radius<br />for 46 tiles</p>
+        </div>
+        <div>
+          <strong>9.32<span>%</span></strong>
+          <p>less empty space<br />in that circle</p>
+        </div>
+      </section>
+      <section class="wrap spread" id="puzzle">
+        <div class="copy">
+          <div class="eyebrow"><b>01</b> The puzzle</div>
+          <h2>Start with <em>six.</em></h2>
+          <p>
+            Stick three little squares together in the shape of an L. That’s one tile. Can you get all
+            six inside the circle?
+          </p>
+          <p class="guide">Drag a tile to move it. Tap to turn it a quarter turn. Edges can touch.</p>
+          <div class="actions">
+            <button id="solve" class="btn">
+              Show a solution <svg class="icon"><use href="#arrow" /></svg></button
+            ><button id="reset" class="textlink">
+              <svg class="icon"><use href="#restart" /></svg>Reset
+            </button>
+          </div>
+          <details>
+            <summary>What makes this hard?</summary>
+            <p>
+              Rotating one tile can block the only spot another tile fits. This little puzzle snaps to
+              a grid. In the full problem, each piece can slide any distance and turn through any
+              angle.
+            </p>
+            <p>
+              For keyboard play, focus a tile, move it with the arrow keys, and press Space to rotate.
+            </p>
+          </details>
+        </div>
+        <figure class="playboard">
+          <svg
+            id="game"
+            viewBox="-235 -196 470 392"
+            role="group"
+            aria-label="Six movable Ls. Drag, tap to rotate, or use arrow keys and Space."
+          ></svg>
+          <figcaption class="gamebar">
+            <span id="count" role="status"></span
+            ><button id="rotate" class="secondary">
+              <svg class="icon"><use href="#turn" /></svg>Rotate tile
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="method" class="ink">
+        <div class="wrap spread">
+          <div class="copy">
+            <div class="eyebrow"><b>02</b> The method</div>
+            <h2>Change which squares <em>move together.</em></h2>
+            <p>
+              I knew nothing about geometric packing when I started. I used Codex to build a program
+              that tries to squeeze the circle a little tighter, over and over.
+            </p>
+            <p>
+              When the pieces jammed, one trick helped. Erase the seams between two neighboring Ls.
+              Draw them back a different way. The same six squares can now move in different
+              directions.
+            </p>
+            <details>
+              <summary>How the search chooses a move</summary>
+              <p>
+                The program looks for triples of nearby squares that could form an L. It tries
+                combinations that use every square exactly once, then estimates how far the pieces can
+                slide and turn without colliding. The best verified fit becomes a starting point for
+                another round.
+              </p>
+              <p>
+                The search used fresh grids and earlier designs, including diagrams by Yanis Gomes and
+                Joost de Winter.
+                <a href="https://github.com/grp06/packing-records#where-the-layouts-came-from"
+                  >See how the starts were made.</a
+                >
+              </p>
+            </details>
+          </div>
+          <figure class="regroup">
+            <svg
+              id="groupArt"
+              viewBox="-245 -151 490 302"
+              role="img"
+              aria-label="Two ways of joining six squares into two Ls"
+            ></svg>
+            <div class="steps" role="group" aria-label="Regrouping steps">
+              <button>1. Start</button><button>2. Split</button><button>3. Rejoin</button
+              ><button>4. Slide</button>
+            </div>
+            <div class="transport" id="regroup">
+              <button class="play" aria-label="Play regrouping"></button
+              ><input
+                aria-label="Step through a regrouping"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+      <section id="motion" class="wrap spread">
+        <div class="copy">
+          <div class="eyebrow"><b>03</b> The breakthrough</div>
+          <h2>Eight corners.<br />One <em>tiny move.</em></h2>
+          <p>
+            In this 40-tile arrangement, eight corners touch the rim. Every one of them has to move
+            inward before the circle can shrink.
+          </p>
+          <p>
+            I found a way to move all 40 tiles together. At this scale the change is smaller than one
+            pixel. Drag the slider and watch the magnified corner pull away from the original rim.
+          </p>
+          <details>
+            <summary>How do we check the whole move?</summary>
+            <p>
+              Each tile follows a precise formula for its position and turn. A checker proves that the
+              tiles stay apart and inside the starting circle for the whole motion, even between
+              animation frames.
+            </p>
+            <p>
+              This early move reaches 6.670458908322. A later search with different groupings reached
+              <a href="#layout-40">6.647972175255</a>. The proof covers the early move only.
+            </p>
+            <a href="https://github.com/grp06/packing-records/tree/main/motion"
+              >Read the motion proof ↗</a
+            >
+          </details>
+        </div>
+        <figure class="motion">
+          <svg
+            id="motionArt"
+            viewBox="0 0 550 395"
+            role="img"
+            aria-label="40 tiles, eight contact points and a magnified detail of the original rim"
+          ></svg>
+          <div class="motionbar">
+            <span>Radius <strong id="motionRadius"></strong></span
+            ><button class="textlink" id="nextCorner">
+              Corner <span id="cornerLabel">1</span> of 8
+              <svg class="icon"><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <div class="transport" id="move">
+            <button class="play" aria-label="Play verified motion"></button><span>Start</span
+            ><input
+              aria-label="Move along the verified path"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+            /><span>End</span>
+          </div>
+        </figure>
+      </section>
+      <section class="tint" id="results">
+        <div class="wrap">
+          <div class="eyebrow"><b>04</b> Results</div>
+          <div class="resultHead">
+            <h2>24 tighter <em>fits.</em></h2>
+            <p>
+              These layouts beat the radii on
+              <a href="https://erich-friedman.github.io/packing/lincir/">Erich Friedman’s table</a> on
+              December 11, 2026. I checked that every layout fits. I can’t rule out earlier
+              unpublished work or even tighter arrangements.
+            </p>
+          </div>
+          <div class="explorer">
+            <figure>
+              <svg
+                id="resultArt"
+                viewBox="-265 -265 530 530"
+                role="img"
+                aria-label="Selected layout"
+              ></svg>
+              <div class="switch" aria-label="Show tiles or unused space" role="group">
+                <button aria-pressed="true">Tiles</button
+                ><button aria-pressed="false">Empty space</button>
+              </div>
+            </figure>
+            <div class="inspector">
+              <div class="eyebrow">Number of tiles</div>
+              <div class="sizes" role="group" aria-label="Number of tiles"></div>
+              <div class="compare">
+                <div>
+                  <div class="eyebrow">Published radius</div>
+                  <strong id="before"></strong><span id="author"></span>
+                </div>
+                <svg class="icon"><use href="#arrow" /></svg>
+                <div>
+                  <div class="eyebrow">New radius</div>
+                  <strong id="after"></strong><span>Rounded up</span>
+                </div>
+              </div>
+              <p id="gain"></p>
+              <div id="area" aria-label="Empty area in square units">
+                <div>
+                  <span>Before</span>
+                  <div class="meter"><i></i></div>
+                  <output></output>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="meter"><i></i></div>
+                  <output></output>
+                </div>
+              </div>
+              <div class="actions">
+                <button id="share" class="secondary">
+                  <svg class="icon"><use href="#copy" /></svg><span>Copy link</span></button
+                ><a class="textlink" id="coords" download
+                  >Coordinates <svg class="icon down"><use href="#arrow" /></svg
+                ></a>
+              </div>
+              <details>
+                <summary>See the calculation</summary>
+                <p id="calculation"></p>
+                <p id="precision"></p>
+                <a href="results.csv" download>Download all 24 comparisons (CSV)</a>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experiment" class="wrap spread">
+        <div class="copy">
+          <div class="eyebrow"><b>05</b> A separate experiment</div>
+          <h2>Which failures deserve a <em>second try?</em></h2>
+          <p>
+            To test this, I switched puzzles. This time the goal was to fit bigger circles into a
+            fixed box. Each of 2,250 problems got one opening move.
+          </p>
+          <p>
+            For the ones that stalled, I tried a simple rule. Count nearby pairs of circles where both
+            moved, then retry the layouts with the most pairs first.
+          </p>
+          <p>
+            With the same CPU budget, that order beat <strong>31 benchmarks</strong>. The old order
+            beat <strong>12</strong>. They shared ten wins.
+          </p>
+          <details>
+            <summary>What did the comparison control for?</summary>
+            <p>
+              Both orders used the same solver and opening positions. Each had 223.674909 CPU seconds
+              for retries, including the cost of choosing them. Of the openings, 132 improved and five
+              failed, leaving 2,113 stalls. One late improvement earned no credit.
+            </p>
+            <p>
+              I counted pairs that started less than 1.1 times the sum of their radii apart and both
+              moved more than 0.001 of their own radius. The new rule led in 17 batches and tied in
+              78. The old scheduler had no history for most of these problems. This is one comparison
+              against frozen benchmarks. It doesn’t establish 31 world records or general
+              self-improvement.
+            </p>
+            <a href="https://github.com/grp06/packing-records/tree/main/experiment"
+              >Read the protocol and results ↗</a
+            >
+          </details>
+        </div>
+        <figure class="chart">
+          <div class="eyebrow">Benchmarks beaten on retries</div>
+          <div class="legend"><span>Moving neighbors</span><span>Original order</span></div>
+          <svg
+            id="chartArt"
+            viewBox="0 0 516 315"
+            role="img"
+            aria-label="Cumulative improvements for each strategy over 95 batches"
+          ></svg>
+          <div class="transport" id="race">
+            <button class="play" aria-label="Replay the 95 batches"></button
+            ><input aria-label="Batch number" type="range" min="0" max="95" value="95" /><span
+              id="batchNo"
+            ></span>
+          </div>
+        </figure>
+      </section>
+      <section id="proof" class="ink">
+        <div class="wrap spread">
+          <div class="copy">
+            <div class="eyebrow"><b>06</b> Verification</div>
+            <h2>Does it <em>really</em> fit?</h2>
+            <p>
+              Even a tiny overlap could make a result look better than it is. I checked every layout
+              two ways. One program sees three squares in each L. The other sees two bars sharing a
+              square.
+            </p>
+            <p>
+              Both agreed on all 24. You can run the square check here, using exact integers on your
+              own device.
+            </p>
+            <details>
+              <summary>What does the browser check?</summary>
+              <p>
+                Each turn is stored using a fraction. That lets us compute corners and separation
+                without rounding. For each pair of tiles we check whether any of their squares
+                overlap, then compare the farthest corner to the claimed radius.
+              </p>
+              <p>
+                The check also compares against the saved table values. It cannot rule out unpublished
+                work or prove an optimal packing. The Python repository includes both checkers.
+              </p>
+              <a href="proof.js" target="_blank" rel="noopener">Read the browser checker ↗</a>
+            </details>
+          </div>
+          <div class="checker">
+            <svg
+              id="proofArt"
+              viewBox="0 0 460 186"
+              role="img"
+              aria-label="An L as three squares and as two overlapping bars"
+            ></svg>
+            <div class="transport" id="separate">
+              <button class="play" aria-label="Separate the squares and bars"></button
+              ><span>Joined</span
+              ><input
+                aria-label="Separate the squares and bars"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+              /><span>Separate</span>
+            </div>
+            <button class="btn" id="verify">
+              <svg class="icon"><use href="#triangle" /></svg><span>Verify all 24 layouts</span>
+            </button>
+            <div id="checkstatus" role="status">17,654 pairs of tiles · Runs in your browser</div>
+          </div>
+        </div>
+      </section>
+      <footer class="wrap">
+        <div>
+          <h2>Look <em>closer.</em></h2>
+          <p>George Pickett · December 2026</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="report.pdf" target="_blank" rel="noopener"
+            >Read the PDF <svg class="icon"><use href="#external" /></svg></a
+          ><a class="textlink" href="https://github.com/grp06/packing-records"
+            ><svg class="icon"><use href="#git" /></svg>View on GitHub</a
+          >
+        </div>
+        <a class="top" href="#top" aria-label="Back to top"
+          ><svg class="icon"><use href="#arrow" /></svg
+        ></a>
+      </footer>
+    </main>
+  </body>
+</html>
